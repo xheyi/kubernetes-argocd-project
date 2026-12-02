@@ -28,17 +28,20 @@ kubectl get nodes           (Verify the Kubernetes cluster)
 
 ## 3. Install Argo CD
 ### Create Argo CD namespace
+
+#### COMMANDS
 kubectl create namespace argocd<br>
-Apply the official installation manifest<br>
+
+Apply the official installation manifest:<br>
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml<br>
-Port-forward the Argo CD API server<br>
+
+Port-forward the Argo CD API server:<br>
 kubectl port-forward svc/argocd-server -n argocd 8080:443<br>
+
 Get login credentials<br>
-Username:<br>
-admin<br>
-Password:<br>
-kubectl -n argocd get secret argocd-initial-admin-secret \
--o jsonpath="{.data.password}" | base64 -d && echo<br>
+Username: admin<br>
+Password: kubectl -n argocd get secret argocd-initial-admin-secret
+-o jsonpath="{.data.password}" | base64 -d && echo
 
 Access the Argo CD UI<br>
 Open your browser and navigate to:<br>
