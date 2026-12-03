@@ -20,6 +20,8 @@ sudo install minikube-linux-amd64 /usr/local/bin/minikube
 Start Minikube:<br>
 minikube start --driver=docker
 
+![Minikube Status](screenshots/minikube-start&status.png)
+
 ## Other useful commands
 kubectl version --client        (Verify kubectl installation)<br>
 minikube version            (Verify Minikube installation)<br>
