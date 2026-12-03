@@ -20,13 +20,14 @@ sudo install minikube-linux-amd64 /usr/local/bin/minikube
 Start Minikube:<br>
 minikube start --driver=docker
 
-![Minikube Status](screenshots/minikube-start&status.png)
+![Minikube Status](screenshots/minkube-start&status.png)
 
 ## Other useful commands
 kubectl version --client        (Verify kubectl installation)<br>
 minikube version            (Verify Minikube installation)<br>
 minikube status             (Check Minikube status)<br>
 kubectl get nodes           (Verify the Kubernetes cluster)
+![Minikube & kubectl version ](screenshots/minikube&kubectl-version-nodes.png)
 
 ## 3. Install Argo CD
 ### Create Argo CD namespace
@@ -36,6 +37,8 @@ kubectl create namespace argocd<br>
 
 Apply the official installation manifest:<br>
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml<br>
+
+![ArgoCD pods, services and namespace](screenshots/ArgoCD-namespace-pods&svc.png)
 
 Port-forward the Argo CD API server:<br>
 kubectl port-forward svc/argocd-server -n argocd 8080:443<br>
@@ -48,6 +51,9 @@ Password: kubectl -n argocd get secret argocd-initial-admin-secret
 Access the Argo CD UI<br>
 Open your browser and navigate to:<br>
 https://localhost:8080<br>
+
+![ArgoCD UI](screenshots/ArgoCD-ui.png)
+
 ## Other useful commands
 kubectl get pods -n argocd <br>
 kubectl describe pod pod-name -n argocd<br>
@@ -63,6 +69,13 @@ Create an Argo CD Application manifest pointing to the GitHub repository and ena
 
 Apply the manifest:<br>
 kubectl apply -f application.yaml<br>
+
+Guestbook application: kubectl port-forward svc/guestbook-ui 8081:80
+Access: http://localhost:8081
+
+![Guestbook app UI port-forwarding](screenshots/guestbook-ui-port-forwarding.png)
+
+![Guestbook app UI](screenshots/guestbook-ui.png)
 
 Argo CD will automatically detect the application and synchronise the Kubernetes manifests with the cluster.
 
@@ -85,7 +98,7 @@ kubectl port-forward svc/argocd-server -n argocd 8080:443 <br>
 Access: https://localhost:8080
 
 Guestbook application:
-kubectl port-forward svc/<guestbook-service-name> -n guestbook 8081:<service-port> <br>
+kubectl port-forward svc/<guestbook-service-name> -n guestbook 8081:service-port <br>
 Access: http://localhost:8081
 
 
